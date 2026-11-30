@@ -12408,6 +12408,216 @@ public final class Models {
         }
     }
     /**
+     * Java representation of mcp broadcast setup draft.
+     */
+    public static final class McpBroadcastSetupDraft extends Model {
+        private String id;
+        private String organizationId;
+        private String name;
+        private Long revision;
+        private String status;
+        private Boolean replayed;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpBroadcastSetupDraft() {}
+        /**
+         * Returns id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("id") public String getId() { return id; }
+        /**
+         * Sets id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("id") public void setId(String value) { id = value; markField("id"); }
+        /**
+         * Returns organization id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("organization_id") public String getOrganizationId() { return organizationId; }
+        /**
+         * Sets organization id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("organization_id") public void setOrganizationId(String value) { organizationId = value; markField("organization_id"); }
+        /**
+         * Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("name") public String getName() { return name; }
+        /**
+         * Sets name.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("name") public void setName(String value) { name = value; markField("name"); }
+        /**
+         * Returns revision.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("revision") public Long getRevision() { return revision; }
+        /**
+         * Sets revision.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("revision") public void setRevision(Long value) { revision = value; markField("revision"); }
+        /**
+         * Returns status.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("status") public String getStatus() { return status; }
+        /**
+         * Sets status.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("status") public void setStatus(String value) { status = value; markField("status"); }
+        /**
+         * Returns replayed.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("replayed") public Boolean getReplayed() { return replayed; }
+        /**
+         * Sets replayed.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("replayed") public void setReplayed(Boolean value) { replayed = value; markField("replayed"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("id")) fields.put("id", id);
+            if (hasField("organization_id")) fields.put("organization_id", organizationId);
+            if (hasField("name")) fields.put("name", name);
+            if (hasField("revision")) fields.put("revision", revision);
+            if (hasField("status")) fields.put("status", status);
+            if (hasField("replayed")) fields.put("replayed", replayed);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "id" -> { setId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "organization_id" -> { setOrganizationId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "name" -> { setName(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "revision" -> { setRevision(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "status" -> { setStatus(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "replayed" -> { setReplayed(Json.MAPPER.convertValue(value, new TypeReference<Boolean>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "id" -> id = null;
+                case "organization_id" -> organizationId = null;
+                case "name" -> name = null;
+                case "revision" -> revision = null;
+                case "status" -> status = null;
+                case "replayed" -> replayed = null;
+                default -> { }
+            }
+        }
+    }
+    /**
+     * Java representation of mcp broadcast setup rename result.
+     */
+    public static final class McpBroadcastSetupRenameResult extends Model {
+        private String id;
+        private String organizationId;
+        private String name;
+        private Long revision;
+        private String status;
+        private Boolean replayed;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpBroadcastSetupRenameResult() {}
+        /**
+         * Returns id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("id") public String getId() { return id; }
+        /**
+         * Sets id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("id") public void setId(String value) { id = value; markField("id"); }
+        /**
+         * Returns organization id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("organization_id") public String getOrganizationId() { return organizationId; }
+        /**
+         * Sets organization id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("organization_id") public void setOrganizationId(String value) { organizationId = value; markField("organization_id"); }
+        /**
+         * Nonblank UTF-8 name of at most 160 bytes, free of control characters.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("name") public String getName() { return name; }
+        /**
+         * Sets name.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("name") public void setName(String value) { name = value; markField("name"); }
+        /**
+         * Returns revision.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("revision") public Long getRevision() { return revision; }
+        /**
+         * Sets revision.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("revision") public void setRevision(Long value) { revision = value; markField("revision"); }
+        /**
+         * Returns status.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("status") public String getStatus() { return status; }
+        /**
+         * Sets status.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("status") public void setStatus(String value) { status = value; markField("status"); }
+        /**
+         * Returns replayed.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("replayed") public Boolean getReplayed() { return replayed; }
+        /**
+         * Sets replayed.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("replayed") public void setReplayed(Boolean value) { replayed = value; markField("replayed"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("id")) fields.put("id", id);
+            if (hasField("organization_id")) fields.put("organization_id", organizationId);
+            if (hasField("name")) fields.put("name", name);
+            if (hasField("revision")) fields.put("revision", revision);
+            if (hasField("status")) fields.put("status", status);
+            if (hasField("replayed")) fields.put("replayed", replayed);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "id" -> { setId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "organization_id" -> { setOrganizationId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "name" -> { setName(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "revision" -> { setRevision(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "status" -> { setStatus(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "replayed" -> { setReplayed(Json.MAPPER.convertValue(value, new TypeReference<Boolean>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "id" -> id = null;
+                case "organization_id" -> organizationId = null;
+                case "name" -> name = null;
+                case "revision" -> revision = null;
+                case "status" -> status = null;
+                case "replayed" -> replayed = null;
+                default -> { }
+            }
+        }
+    }
+    /**
      * Approved browser-code authorization, including the secret access token. Applications own secure storage.
      */
     public static final class AuthorizationResult extends Model {
