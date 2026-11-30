@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-11-30
+
+- Recognize Studio draft creation and rename in workspace OAuth responses. Ordinary OAuth request scopes remain unchanged.
+
 ## 0.2.1 — 2026-11-20
 
 - Refresh the bundled contract for explicit MCP workspace-read responses while preserving ordinary OAuth request scopes and REST operations.
