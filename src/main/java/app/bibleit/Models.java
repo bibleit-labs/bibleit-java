@@ -12618,6 +12618,111 @@ public final class Models {
         }
     }
     /**
+     * Java representation of mcp setup transfer progress.
+     */
+    public static final class McpSetupTransferProgress extends Model {
+        private String transferId;
+        private Long payloadBytes;
+        private Long chunkBytes;
+        private Boolean conflict;
+        private Long nextOffset;
+        private Long receivedBytes;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpSetupTransferProgress() {}
+        /**
+         * Returns transfer id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("transfer_id") public String getTransferId() { return transferId; }
+        /**
+         * Sets transfer id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("transfer_id") public void setTransferId(String value) { transferId = value; markField("transfer_id"); }
+        /**
+         * Returns payload bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("payload_bytes") public Long getPayloadBytes() { return payloadBytes; }
+        /**
+         * Sets payload bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("payload_bytes") public void setPayloadBytes(Long value) { payloadBytes = value; markField("payload_bytes"); }
+        /**
+         * Returns chunk bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("chunk_bytes") public Long getChunkBytes() { return chunkBytes; }
+        /**
+         * Sets chunk bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("chunk_bytes") public void setChunkBytes(Long value) { chunkBytes = value; markField("chunk_bytes"); }
+        /**
+         * Returns conflict.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("conflict") public Boolean getConflict() { return conflict; }
+        /**
+         * Sets conflict.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("conflict") public void setConflict(Boolean value) { conflict = value; markField("conflict"); }
+        /**
+         * Returns next offset.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("next_offset") public Long getNextOffset() { return nextOffset; }
+        /**
+         * Sets next offset.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("next_offset") public void setNextOffset(Long value) { nextOffset = value; markField("next_offset"); }
+        /**
+         * Returns received bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("received_bytes") public Long getReceivedBytes() { return receivedBytes; }
+        /**
+         * Sets received bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("received_bytes") public void setReceivedBytes(Long value) { receivedBytes = value; markField("received_bytes"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("transfer_id")) fields.put("transfer_id", transferId);
+            if (hasField("payload_bytes")) fields.put("payload_bytes", payloadBytes);
+            if (hasField("chunk_bytes")) fields.put("chunk_bytes", chunkBytes);
+            if (hasField("conflict")) fields.put("conflict", conflict);
+            if (hasField("next_offset")) fields.put("next_offset", nextOffset);
+            if (hasField("received_bytes")) fields.put("received_bytes", receivedBytes);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "transfer_id" -> { setTransferId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "payload_bytes" -> { setPayloadBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "chunk_bytes" -> { setChunkBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "conflict" -> { setConflict(Json.MAPPER.convertValue(value, new TypeReference<Boolean>() {})); yield true; }
+                case "next_offset" -> { setNextOffset(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "received_bytes" -> { setReceivedBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "transfer_id" -> transferId = null;
+                case "payload_bytes" -> payloadBytes = null;
+                case "chunk_bytes" -> chunkBytes = null;
+                case "conflict" -> conflict = null;
+                case "next_offset" -> nextOffset = null;
+                case "received_bytes" -> receivedBytes = null;
+                default -> { }
+            }
+        }
+    }
+    /**
      * Approved browser-code authorization, including the secret access token. Applications own secure storage.
      */
     public static final class AuthorizationResult extends Model {
