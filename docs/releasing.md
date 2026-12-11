@@ -53,8 +53,8 @@ bash scripts/verify-signing-key.sh "$PUBLIC_SIGNING_FINGERPRINT"
 4. Create and push an annotated release tag matching that version:
 
    ```sh
-   git tag -a v0.2.4 -m 'chore(release): 0.2.4'
-   git push origin v0.2.4
+   git tag -a v0.2.5 -m 'chore(release): 0.2.5'
+   git push origin v0.2.5
    ```
 
 5. The publishing workflow validates credentials, the tag, version and ancestry,
