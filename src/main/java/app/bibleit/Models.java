@@ -12723,6 +12723,202 @@ public final class Models {
         }
     }
     /**
+     * Java representation of mcp broadcast setup scenes.
+     */
+    public static final class McpBroadcastSetupScenes extends Model {
+        private String id;
+        private String organizationId;
+        private Long revision;
+        private String defaultSceneId;
+        private List<McpBroadcastSetupScenesScenesItem> scenes;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpBroadcastSetupScenes() {}
+        /**
+         * Returns id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("id") public String getId() { return id; }
+        /**
+         * Sets id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("id") public void setId(String value) { id = value; markField("id"); }
+        /**
+         * Returns organization id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("organization_id") public String getOrganizationId() { return organizationId; }
+        /**
+         * Sets organization id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("organization_id") public void setOrganizationId(String value) { organizationId = value; markField("organization_id"); }
+        /**
+         * Returns revision.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("revision") public Long getRevision() { return revision; }
+        /**
+         * Sets revision.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("revision") public void setRevision(Long value) { revision = value; markField("revision"); }
+        /**
+         * Returns default scene id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("default_scene_id") public String getDefaultSceneId() { return defaultSceneId; }
+        /**
+         * Sets default scene id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("default_scene_id") public void setDefaultSceneId(String value) { defaultSceneId = value; markField("default_scene_id"); }
+        /**
+         * Returns scenes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("scenes") public List<McpBroadcastSetupScenesScenesItem> getScenes() { return scenes; }
+        /**
+         * Sets scenes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("scenes") public void setScenes(List<McpBroadcastSetupScenesScenesItem> value) { scenes = value; markField("scenes"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("id")) fields.put("id", id);
+            if (hasField("organization_id")) fields.put("organization_id", organizationId);
+            if (hasField("revision")) fields.put("revision", revision);
+            if (hasField("default_scene_id")) fields.put("default_scene_id", defaultSceneId);
+            if (hasField("scenes")) fields.put("scenes", scenes);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "id" -> { setId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "organization_id" -> { setOrganizationId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "revision" -> { setRevision(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "default_scene_id" -> { setDefaultSceneId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "scenes" -> { setScenes(Json.MAPPER.convertValue(value, new TypeReference<List<McpBroadcastSetupScenesScenesItem>>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "id" -> id = null;
+                case "organization_id" -> organizationId = null;
+                case "revision" -> revision = null;
+                case "default_scene_id" -> defaultSceneId = null;
+                case "scenes" -> scenes = null;
+                default -> { }
+            }
+        }
+    }
+    /**
+     * Java representation of mcp setup save transfer progress.
+     */
+    public static final class McpSetupSaveTransferProgress extends Model {
+        private String transferId;
+        private Long payloadBytes;
+        private Long chunkBytes;
+        private Boolean conflict;
+        private Long nextOffset;
+        private Long receivedBytes;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpSetupSaveTransferProgress() {}
+        /**
+         * Returns transfer id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("transfer_id") public String getTransferId() { return transferId; }
+        /**
+         * Sets transfer id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("transfer_id") public void setTransferId(String value) { transferId = value; markField("transfer_id"); }
+        /**
+         * Returns payload bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("payload_bytes") public Long getPayloadBytes() { return payloadBytes; }
+        /**
+         * Sets payload bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("payload_bytes") public void setPayloadBytes(Long value) { payloadBytes = value; markField("payload_bytes"); }
+        /**
+         * Returns chunk bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("chunk_bytes") public Long getChunkBytes() { return chunkBytes; }
+        /**
+         * Sets chunk bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("chunk_bytes") public void setChunkBytes(Long value) { chunkBytes = value; markField("chunk_bytes"); }
+        /**
+         * Returns conflict.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("conflict") public Boolean getConflict() { return conflict; }
+        /**
+         * Sets conflict.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("conflict") public void setConflict(Boolean value) { conflict = value; markField("conflict"); }
+        /**
+         * Returns next offset.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("next_offset") public Long getNextOffset() { return nextOffset; }
+        /**
+         * Sets next offset.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("next_offset") public void setNextOffset(Long value) { nextOffset = value; markField("next_offset"); }
+        /**
+         * Returns received bytes.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("received_bytes") public Long getReceivedBytes() { return receivedBytes; }
+        /**
+         * Sets received bytes.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("received_bytes") public void setReceivedBytes(Long value) { receivedBytes = value; markField("received_bytes"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("transfer_id")) fields.put("transfer_id", transferId);
+            if (hasField("payload_bytes")) fields.put("payload_bytes", payloadBytes);
+            if (hasField("chunk_bytes")) fields.put("chunk_bytes", chunkBytes);
+            if (hasField("conflict")) fields.put("conflict", conflict);
+            if (hasField("next_offset")) fields.put("next_offset", nextOffset);
+            if (hasField("received_bytes")) fields.put("received_bytes", receivedBytes);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "transfer_id" -> { setTransferId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "payload_bytes" -> { setPayloadBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "chunk_bytes" -> { setChunkBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "conflict" -> { setConflict(Json.MAPPER.convertValue(value, new TypeReference<Boolean>() {})); yield true; }
+                case "next_offset" -> { setNextOffset(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                case "received_bytes" -> { setReceivedBytes(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "transfer_id" -> transferId = null;
+                case "payload_bytes" -> payloadBytes = null;
+                case "chunk_bytes" -> chunkBytes = null;
+                case "conflict" -> conflict = null;
+                case "next_offset" -> nextOffset = null;
+                case "received_bytes" -> receivedBytes = null;
+                default -> { }
+            }
+        }
+    }
+    /**
      * Approved browser-code authorization, including the secret access token. Applications own secure storage.
      */
     public static final class AuthorizationResult extends Model {
@@ -13768,6 +13964,69 @@ public final class Models {
         @Override protected void clearKnownField(String name) {
             switch (name) {
                 case "elements" -> elements = null;
+                default -> { }
+            }
+        }
+    }
+    /**
+     * Java representation of mcp broadcast setup scenes scenes item.
+     */
+    public static final class McpBroadcastSetupScenesScenesItem extends Model {
+        private String id;
+        private String name;
+        private Boolean enabled;
+        /**
+         * Creates an object with all properties unset.
+         */
+        public McpBroadcastSetupScenesScenesItem() {}
+        /**
+         * Returns id.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("id") public String getId() { return id; }
+        /**
+         * Sets id.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("id") public void setId(String value) { id = value; markField("id"); }
+        /**
+         * Returns name.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("name") public String getName() { return name; }
+        /**
+         * Sets name.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("name") public void setName(String value) { name = value; markField("name"); }
+        /**
+         * Returns enabled.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("enabled") public Boolean getEnabled() { return enabled; }
+        /**
+         * Sets enabled.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("enabled") public void setEnabled(Boolean value) { enabled = value; markField("enabled"); }
+        @Override protected void appendFields(Map<String, Object> fields) {
+            if (hasField("id")) fields.put("id", id);
+            if (hasField("name")) fields.put("name", name);
+            if (hasField("enabled")) fields.put("enabled", enabled);
+        }
+        @Override protected boolean assignKnownField(String name, Object value) {
+            return switch (name) {
+                case "id" -> { setId(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "name" -> { setName(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "enabled" -> { setEnabled(Json.MAPPER.convertValue(value, new TypeReference<Boolean>() {})); yield true; }
+                default -> false;
+            };
+        }
+        @Override protected void clearKnownField(String name) {
+            switch (name) {
+                case "id" -> id = null;
+                case "name" -> name = null;
+                case "enabled" -> enabled = null;
                 default -> { }
             }
         }
