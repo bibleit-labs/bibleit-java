@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 — 2026-12-11
+
+- Recognize signed Setup save consent in workspace and grant responses.
+
 ## 0.2.3 — 2026-12-08
 
 - Recognize signed default-scene edit consent in workspace responses. Ordinary OAuth request scopes are unchanged.
