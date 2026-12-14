@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 — 2026-12-14
+
+- Recognize workspace consent for Studio event creation and attachment in MCP responses.
+
 ## 0.2.5 — 2026-12-11
 
 - Recognize signed Setup deletion consent in MCP metadata, grant, workspace and permission responses.
