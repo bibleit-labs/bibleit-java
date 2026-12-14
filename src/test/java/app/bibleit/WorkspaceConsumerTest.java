@@ -17,19 +17,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class WorkspaceConsumerTest {
     private static final String WORKSPACE = "00000000-0000-4000-8000-000000000001";
     private static final String PROFILE = "{\"organization_id\":\"" + WORKSPACE
-        + "\",\"name\":\"Synthetic workspace\",\"scopes\":[\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\"]}";
+        + "\",\"name\":\"Synthetic workspace\",\"scopes\":[\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\"]}";
 
     @Test void responsesDecodeWorkspaceReadScopesWithoutClosingFutureWireValues() throws Exception {
         try (var response = ClientTest.response(200,
-                "{\"scopes_supported\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\"]}", Map.of())) {
+                "{\"scopes_supported\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\"]}", Map.of())) {
             var metadata = response.decode(Models.McpOAuthMetadata.class);
-            assertEquals(List.of("identity.read", "broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete"), metadata.getScopesSupported()
+            assertEquals(List.of("identity.read", "broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete","broadcast.event.create","broadcast.event.attach"), metadata.getScopesSupported()
                 .stream().map(Models.McpOAuthScope::value).toList());
         }
         try (var response = ClientTest.response(200,
-                "{\"data\":[{\"scopes\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\"]}]}", Map.of())) {
+                "{\"data\":[{\"scopes\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\"]}]}", Map.of())) {
             var grants = response.decode(Models.OAuthGrantList.class);
-            assertEquals(List.of("identity.read", "broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete"), grants.getData().getFirst()
+            assertEquals(List.of("identity.read", "broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete","broadcast.event.create","broadcast.event.attach"), grants.getData().getFirst()
                 .getScopes().stream().map(Models.OAuthGrantedScope::value).toList());
         }
         assertEquals("future.scope", Json.MAPPER.readValue("\"future.scope\"",
@@ -39,7 +39,7 @@ class WorkspaceConsumerTest {
     }
 
     @Test void typedWorkspaceProfileRoundTripsAndRetainsUnknownFields() throws Exception {
-        String wire = "{\"scopes\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\"],"
+        String wire = "{\"scopes\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\"],"
             + "\"workspace_permissions\":[" + PROFILE + "],\"future\":\"retained\"}";
         try (var response = ClientTest.response(200, wire, Map.of())) {
             var probe = response.decode(Models.McpOAuthProbe.class);
@@ -47,7 +47,7 @@ class WorkspaceConsumerTest {
             var permission = probe.getWorkspacePermissions().getFirst();
             assertEquals(WORKSPACE, permission.getOrganizationId());
             assertEquals("Synthetic workspace", permission.getName());
-            assertEquals(List.of("broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete"), permission.getScopes());
+            assertEquals(List.of("broadcast.get", "broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete","broadcast.event.create","broadcast.event.attach"), permission.getScopes());
             assertFalse(probe.additionalProperties().containsKey("workspace_permissions"));
             assertEquals("retained", probe.additionalProperties().get("future"));
             assertEquals(Json.MAPPER.readTree(wire), Json.MAPPER.valueToTree(probe));
@@ -65,7 +65,7 @@ class WorkspaceConsumerTest {
             assertNotNull(stream);
             resource = stream.readAllBytes();
         }
-        assertEquals("7a36a1a8d4a53e4408cf0985ab30ab3f55f7df231984517553e8dd21abe23e7d",
+        assertEquals("cc0cdd634347c7f8de96eaf0fc7228165b5173d205b371d6e993344f0b927eb7",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(resource)));
         assertEquals(Json.MAPPER.readTree(Files.readAllBytes(Path.of("contract/openapi.json"))),
             Json.MAPPER.readTree(resource));
@@ -77,7 +77,7 @@ class WorkspaceConsumerTest {
             .path("scopes_supported").path("items").path("enum"), "broadcast.get"));
         var profile = schemas.path("McpWorkspacePermission");
         assertFalse(profile.path("additionalProperties").asBoolean(true));
-        for (String scope : List.of("broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete")) {
+        for (String scope : List.of("broadcast.setup.create", "broadcast.setup.rename", "broadcast.setup.default_scene", "broadcast.setup.save", "broadcast.setup.delete","broadcast.event.create","broadcast.event.attach")) {
             assertTrue(contains(profile.path("properties").path("scopes").path("items").path("enum"), scope));
             assertTrue(contains(schemas.path("McpWorkspace").path("properties").path("scopes")
                 .path("items").path("enum"), scope));
@@ -86,7 +86,7 @@ class WorkspaceConsumerTest {
             assertFalse(contains(schemas.path("OAuthScope").path("enum"), scope));
         }
         assertEquals(1, profile.path("properties").path("scopes").path("minItems").asInt());
-        assertEquals(6, profile.path("properties").path("scopes").path("maxItems").asInt());
+        assertEquals(8, profile.path("properties").path("scopes").path("maxItems").asInt());
         assertEquals(1, schemas.path("McpOAuthProbe").path("properties")
             .path("workspace_permissions").path("maxItems").asInt());
         assertFalse(contains(schemas.path("OAuthResourceError").path("properties")
