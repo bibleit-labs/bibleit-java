@@ -19,6 +19,17 @@ class WorkspaceConsumerTest {
     private static final String PROFILE = "{\"organization_id\":\"" + WORKSPACE
         + "\",\"name\":\"Synthetic workspace\",\"scopes\":[\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\",\"broadcast.event.test\",\"broadcast.event.go_live\",\"broadcast.event.end\",\"broadcast.publisher.stop\"]}";
 
+    @Test void confirmedShutdownDoesNotImplyDelivery() throws Exception {
+        var wire = Json.MAPPER.createObjectNode().put("state", "stopped").put("shutdown_stage", "confirmed");
+        assertNull(Json.MAPPER.treeToValue(wire, Models.BroadcastPublisher.class).getDeliveryStatus());
+        for (String outcome : List.of("failed", "exited_zero")) {
+            wire.put("delivery_status", outcome);
+            var publisher = Json.MAPPER.treeToValue(wire, Models.BroadcastPublisher.class);
+            assertEquals("confirmed", publisher.getShutdownStage());
+            assertEquals(outcome, publisher.getDeliveryStatus());
+        }
+    }
+
     @Test void responsesDecodeWorkspaceReadScopesWithoutClosingFutureWireValues() throws Exception {
         try (var response = ClientTest.response(200,
                 "{\"scopes_supported\":[\"identity.read\",\"broadcast.get\",\"broadcast.setup.create\",\"broadcast.setup.rename\",\"broadcast.setup.default_scene\",\"broadcast.setup.save\",\"broadcast.setup.delete\",\"broadcast.event.create\",\"broadcast.event.attach\",\"broadcast.event.test\",\"broadcast.event.go_live\",\"broadcast.event.end\",\"broadcast.publisher.stop\"]}", Map.of())) {
@@ -65,7 +76,7 @@ class WorkspaceConsumerTest {
             assertNotNull(stream);
             resource = stream.readAllBytes();
         }
-        assertEquals("0a58a01b0697fc44b5349bc5e744fe4f01ea395a6415f67ef4622e23b573f702",
+        assertEquals("f7b17bc733e26403674f542a359d62d97b5265561c4d1b1a8302e2024adb26d7",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(resource)));
         assertEquals(Json.MAPPER.readTree(Files.readAllBytes(Path.of("contract/openapi.json"))),
             Json.MAPPER.readTree(resource));
