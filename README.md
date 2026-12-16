@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation("app.bibleit:bibleit-java:0.2.7")
+    implementation("app.bibleit:bibleit-java:0.2.8")
 }
 ```
 
