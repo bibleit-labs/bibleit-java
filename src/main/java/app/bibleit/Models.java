@@ -11815,6 +11815,7 @@ public final class Models {
         private String state;
         private Long revision;
         private String controlStatus;
+        private String deliveryStatus;
         private String shutdownStage;
         /**
          * Creates an object with all properties unset.
@@ -11881,6 +11882,16 @@ public final class Models {
          */
         @JsonProperty("control_status") public void setControlStatus(String value) { controlStatus = value; markField("control_status"); }
         /**
+         * Signed local delivery process outcome after confirmed shutdown. Omission means unknown. A zero exit does not confirm provider receipt or event completion.
+         * @return the typed Java value, or null when absent or explicitly null
+         */
+        @JsonProperty("delivery_status") public String getDeliveryStatus() { return deliveryStatus; }
+        /**
+         * Sets delivery status.
+         * @param value the Java value; null writes explicit JSON null
+         */
+        @JsonProperty("delivery_status") public void setDeliveryStatus(String value) { deliveryStatus = value; markField("delivery_status"); }
+        /**
          * Returns shutdown stage.
          * @return the typed Java value, or null when absent or explicitly null
          */
@@ -11897,6 +11908,7 @@ public final class Models {
             if (hasField("state")) fields.put("state", state);
             if (hasField("revision")) fields.put("revision", revision);
             if (hasField("control_status")) fields.put("control_status", controlStatus);
+            if (hasField("delivery_status")) fields.put("delivery_status", deliveryStatus);
             if (hasField("shutdown_stage")) fields.put("shutdown_stage", shutdownStage);
         }
         @Override protected boolean assignKnownField(String name, Object value) {
@@ -11907,6 +11919,7 @@ public final class Models {
                 case "state" -> { setState(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
                 case "revision" -> { setRevision(Json.MAPPER.convertValue(value, new TypeReference<Long>() {})); yield true; }
                 case "control_status" -> { setControlStatus(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
+                case "delivery_status" -> { setDeliveryStatus(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
                 case "shutdown_stage" -> { setShutdownStage(Json.MAPPER.convertValue(value, new TypeReference<String>() {})); yield true; }
                 default -> false;
             };
@@ -11919,6 +11932,7 @@ public final class Models {
                 case "state" -> state = null;
                 case "revision" -> revision = null;
                 case "control_status" -> controlStatus = null;
+                case "delivery_status" -> deliveryStatus = null;
                 case "shutdown_stage" -> shutdownStage = null;
                 default -> { }
             }
